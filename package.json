@@ -1,12 +1,14 @@
 {
   "name": "fastifybackendpractice",
   "version": "1.0.0",
+  "type": "module",
   "description": "",
   "main": "server.ts",
   "scripts": {
-    "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
+    "dev": "ts-node-dev --esm --respawn --transpile-only src/server.ts",
     "build": "tsc",
-    "start": "node dist/server.js"
+    "start": "node dist/server.js",
+    "practice": "tsx watch"
   },
   "repository": {
     "type": "git",
@@ -20,7 +22,10 @@
   },
   "homepage": "https://github.com/kawahara-na/FastifyBackEndPractice#readme",
   "dependencies": {
-    "fastify": "^5.8.4"
+    "@fastify/swagger": "^9.7.0",
+    "@fastify/swagger-ui": "^5.2.5",
+    "fastify": "^5.8.4",
+    "tsx": "^4.21.0"
   },
   "devDependencies": {
     "@types/node": "^25.5.2",
