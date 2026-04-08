@@ -1,0 +1,24 @@
+{
+  "name": "fastifybackendpractice",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kawahara-na/FastifyBackEndPractice.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/kawahara-na/FastifyBackEndPractice/issues"
+  },
+  "homepage": "https://github.com/kawahara-na/FastifyBackEndPractice#readme",
+  "dependencies": {
+    "fastify": "^5.8.4",
+    "typescript": "^6.0.2"
+  }
+}
