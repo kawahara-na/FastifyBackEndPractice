@@ -7,10 +7,10 @@ export const findFruitsById = async (
 ): Promise<GetFruitsReply | null> => {
   const query =
     "select fruitsId,fruitsName,fruitsInfo from fruits where fruitsId = $1";
-  const value = fruitsId;
-  const { rows } = await fastify.pg.query(query, [value]);
+  const value = [fruitsId];
+  const { rows } = await fastify.pg.query(query, value);
   if (rows.length === 0) {
-    const error = new Error(`Fruits with ID ${fruitsId} not Found`);
+    const error = new Error(`Fruits with fruitsId ${fruitsId} not Found`);
     (error as any).statusCode = 404;
     throw error;
   }
