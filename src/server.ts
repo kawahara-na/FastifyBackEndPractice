@@ -1,6 +1,7 @@
 import Fastify, { FastifyInstance } from "fastify";
 import swaggerUi from "@fastify/swagger-ui";
 import swagger from "@fastify/swagger";
+import cors from "@fastify/cors";
 import fastifyPostgres from "@fastify/postgres";
 import fruitsRoutes from "./controllers/routes/fruitsRoutes.js";
 
@@ -19,7 +20,12 @@ await fastifyServer.register(swaggerUi, {
   routePrefix: "/documentation",
 });
 
-fastifyServer.register(fastifyPostgres, {
+await fastifyServer.register(cors, {
+  origin:true,
+  methods:['GET','POST','PUT','DELETE','UPDATE','PATCH']
+});
+
+await fastifyServer.register(fastifyPostgres, {
   user: "postgres",
   password: "admin",
   host: "localhost",
@@ -27,10 +33,10 @@ fastifyServer.register(fastifyPostgres, {
   port: 5432,
 });
 
-fastifyServer.register(fruitsRoutes)
+await fastifyServer.register(fruitsRoutes);
 
 try {
-  fastifyServer.listen({ port: 3000 });
+  await fastifyServer.listen({ port: 3000 });
 } catch (error) {
   fastifyServer.log.error(error);
   process.exit(1);

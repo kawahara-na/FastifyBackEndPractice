@@ -11,7 +11,8 @@ const getFruitsHandler = async (
 ) => {
   const fruitsId: string = req.query.fruitsId;
   const fruits = await fruitsService.findFruitsById(req.server, fruitsId);
-  return fruits;
+  reply.code(200)
+  return reply.send(fruits);
 };
 
 export default getFruitsHandler;
