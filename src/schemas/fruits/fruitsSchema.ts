@@ -22,4 +22,4 @@ export interface GetFruitsReply {
   fruitsInfo: string;
 }
 
-export default { GetFruitsSchema };
+export default GetFruitsSchema;

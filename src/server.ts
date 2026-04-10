@@ -1,9 +1,10 @@
 import Fastify, { FastifyInstance } from "fastify";
 import swaggerUi from "@fastify/swagger-ui";
 import swagger from "@fastify/swagger";
+import fastifyPostgres from "@fastify/postgres";
+import fruitsRoutes from "./controllers/routes/fruitsRoutes.js";
 
-
-const fastifyServer: FastifyInstance = Fastify({ logger:true});
+const fastifyServer: FastifyInstance = Fastify({ logger: true });
 
 await fastifyServer.register(swagger, {
   openapi: {
@@ -14,10 +15,19 @@ await fastifyServer.register(swagger, {
   },
 });
 
-// 2. UI（見た目）の登録
 await fastifyServer.register(swaggerUi, {
-  routePrefix: "/documentation", // ここにアクセスすると見れる
+  routePrefix: "/documentation",
 });
+
+fastifyServer.register(fastifyPostgres, {
+  user: "postgres",
+  password: "admin",
+  host: "localhost",
+  database: "practiceDB",
+  port: 5432,
+});
+
+fastifyServer.register(fruitsRoutes)
 
 try {
   fastifyServer.listen({ port: 3000 });

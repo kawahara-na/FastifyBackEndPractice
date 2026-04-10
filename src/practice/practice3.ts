@@ -1,5 +1,4 @@
 //DB接続 postgres
-
 import Fastify, { FastifyRegister, FastifyRequest } from "fastify";
 import fastifyPostgres, { PostgresDb } from "@fastify/postgres";
 
