@@ -5,7 +5,7 @@
   "description": "",
   "main": "server.ts",
   "scripts": {
-    "dev": "ts-node-dev --esm --respawn --transpile-only src/server.ts",
+    "dev": "ts-node-dev --respawn --transpile-only src/practice/practice3.ts",
     "build": "tsc",
     "start": "node dist/server.js",
     "practice": "tsx watch"
@@ -22,9 +22,12 @@
   },
   "homepage": "https://github.com/kawahara-na/FastifyBackEndPractice#readme",
   "dependencies": {
+    "@fastify/postgres": "^6.0.2",
     "@fastify/swagger": "^9.7.0",
     "@fastify/swagger-ui": "^5.2.5",
+    "dotenv": "^17.4.1",
     "fastify": "^5.8.4",
+    "pg": "^8.20.0",
     "tsx": "^4.21.0"
   },
   "devDependencies": {

@@ -1,14 +1,22 @@
 {
   "compilerOptions": {
+    /* 基本設定 */
     "target": "ESNext",
-
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
+    "lib": ["ESNext"],
+
+    /* ビルド設定 */
+    "outDir": "./dist",
     "rootDir": "./src",
 
-    "outDir": "./dist",
+    /* 厳格な型チェック (推奨) */
+    "strict": true,
+    "skipLibCheck": true,
 
+    /* 相互運用性 */
     "esModuleInterop": true,
-    "skipLibCheck": true
-  }
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["src/**/*"]
 }

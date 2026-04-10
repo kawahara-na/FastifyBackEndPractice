@@ -1,13 +1,27 @@
-import Fastify from "fastify";
-const fastify = Fastify({ logger: true });
+import Fastify, { FastifyInstance } from "fastify";
+import swaggerUi from "@fastify/swagger-ui";
+import swagger from "@fastify/swagger";
 
-fastify.get("/HelloWorld", async function handler(request, reply) {
-  return { hello: "world" };
+
+const fastifyServer: FastifyInstance = Fastify({ logger:true});
+
+await fastifyServer.register(swagger, {
+  openapi: {
+    info: {
+      title: "練習用API",
+      version: "1.0.0",
+    },
+  },
+});
+
+// 2. UI（見た目）の登録
+await fastifyServer.register(swaggerUi, {
+  routePrefix: "/documentation", // ここにアクセスすると見れる
 });
 
 try {
-  fastify.listen({ port: 3000 });
+  fastifyServer.listen({ port: 3000 });
 } catch (error) {
-  fastify.log.error(error);
+  fastifyServer.log.error(error);
   process.exit(1);
 }
